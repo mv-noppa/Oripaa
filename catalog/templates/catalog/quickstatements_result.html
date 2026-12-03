@@ -1,0 +1,16 @@
+<section class="confirmation"{% if not noscript_result %} id="quickstatements-result"{% endif %}{% if not show_result %} hidden{% endif %}>
+  <h2>Onnistuiko kohteen luonti QuickStatementsissa?</h2>
+  <p>Kun QuickStatements näyttää komentojen onnistuneen, palaa tähän välilehteen. Sovellus hakee käyttäjän <strong>aurorakiitäjä</strong> tuoreet muokkaukset Wikimedian API:sta ja hyväksyy vain esikatselun nimeä, kuvauksia ja väitteitä vastaavan uuden kohteen.</p>
+  <div class="quickstatements-actions">
+    <form method="post" action="{% url 'wikidata-quickstatements-verify' item.local_identifier %}">
+      {% csrf_token %}
+      {% if preview_id %}<input type="hidden" name="preview_id" value="{{ preview_id }}">{% endif %}
+      <button type="submit">Kyllä, tarkista luotu kohde</button>
+    </form>
+    <form method="post" action="{% url 'wikidata-quickstatements-not-done' item.local_identifier %}">
+      {% csrf_token %}
+      {% if preview_id %}<input type="hidden" name="preview_id" value="{{ preview_id }}">{% endif %}
+      <button class="secondary" type="submit">Ei onnistunut</button>
+    </form>
+  </div>
+</section>

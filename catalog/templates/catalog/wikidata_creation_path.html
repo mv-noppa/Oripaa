@@ -1,0 +1,58 @@
+{% extends "catalog/base.html" %}
+{% block title %}sivuntekopolku{% endblock %}
+{% block content %}
+<article class="preview">
+  <a class="back" href="{% url 'item-detail' item.local_identifier %}">← Palaa kohteeseen</a>
+  {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+  <h1>sivuntekopolku</h1>
+  <p class="lead">{{ item.name }}</p>
+  <p class="actions">
+    <a href="https://www.wikidata.org/w/index.php?title=Special%3ASearch&amp;search={{ item.name|urlencode:'' }}&amp;fulltext=1" target="_blank" rel="noopener">wikidataan</a>
+  </p>
+
+  {% if new_item_url %}
+  <p>Jos teosta ei löydy Wikidatasta, voit avata uuden kohteen luontilomakkeen.</p>
+  <p class="actions">
+    <a href="{{ new_item_url }}" target="_blank" rel="noopener">Kyllä, uusi sivu aiheesta ”{{ item.name }}”</a>
+  </p>
+  {% endif %}
+
+  <section class="confirmation">
+    <h2>Onnistuiko wikidatasivun teko teokselle?</h2>
+    {% if qid %}
+    <p role="status">Wikidata-tunnus <a href="https://www.wikidata.org/wiki/{{ qid }}" target="_blank" rel="noopener">{{ qid }}</a></p>
+    {% if manually_created %}
+    <button type="button" id="show-statements" aria-expanded="false" aria-controls="statements">esitykset</button>
+    <div id="statements" hidden>
+      {% if statements %}
+      <dl class="facts wikidata-facts">
+        {% for statement in statements %}
+        <div><dt><code>{{ statement.property }}</code> · {{ statement.label }}</dt><dd>{{ statement.value }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% elif statements == None %}
+      <p>Avaa sivuntekopolku uudelleen Wikidata-esikatselusta, jotta teoksen esitykset ovat saatavilla.</p>
+      {% else %}
+      <p>Esikatselussa ei ole esityksiä.</p>
+      {% endif %}
+    </div>
+    <script>
+      const statementsButton = document.getElementById('show-statements');
+      const statementsPanel = document.getElementById('statements');
+      statementsButton.addEventListener('click', () => {
+        statementsPanel.hidden = !statementsPanel.hidden;
+        statementsButton.setAttribute('aria-expanded', String(!statementsPanel.hidden));
+      });
+    </script>
+    {% endif %}
+    {% else %}
+    <form class="actions" method="get" action="{% url 'wikidata-creation-path' item.local_identifier %}">
+      <input type="hidden" name="kuvaus" value="{{ description }}">
+      {% if preview_id %}<input type="hidden" name="esikatselu" value="{{ preview_id }}">{% endif %}
+      <button type="submit" name="tarkista" value="1">Kyllä, tarkasta luotu kohde.</button>
+      <button class="secondary" type="button" disabled>ei onnistunut</button>
+    </form>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">PAIKALLINEN TIETOKANTA</p>
+    <h1>{% if wiki_list %}{{ wiki_list.title }}{% else %}Luettelo Oripään julkisista taideteoksista ja muistomerkeistä{% endif %}</h1>
+    <p class="lead">Wikipedia-luettelo selattavana, haettavana ja tallennettuna omalle koneellesi.</p>
+  </div>
+  {% if wiki_list %}
+  <div class="summary">
+    <strong>{{ wiki_list.item_count }}</strong><span>kohdetta</span>
+    <strong>{{ wiki_list.imported_at|date:"j.n.Y H.i" }}</strong><span>päivitetty</span>
+  </div>
+  {% endif %}
+</section>
+
+{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+
+{% if pending_wikipedia_qids or excluded_wikipedia_qids %}
+<section class="wikipedia-update-callout">
+  <div>
+    {% if pending_wikipedia_qids %}<strong>{{ pending_wikipedia_qids|length }} luotua Wikidata-tunnistetta puuttuu Wikipedia-luettelosta</strong>{% else %}<strong>Kaikki puuttuvat Wikidata-tunnisteet on ohitettu</strong>{% endif %}
+    <p>Näytä ensin tarkka wikitext-diffi. Wikipediaa ei muokata ennen erillistä hyväksyntää. {{ excluded_wikipedia_qids|length }} kohdetta on ohitettu.</p>
+    <details class="wikipedia-update-manager">
+      <summary>Hallinnoi diffissä tarkistettavia teoksia</summary>
+      {% if pending_wikipedia_qids %}
+      <h3>Mukana seuraavassa diffissä</h3>
+      <ul>{% for item in pending_wikipedia_qids %}<li><span>{{ item.name }} <code>{{ item.wikidata_qid }}</code></span><form method="post" action="{% url 'wikipedia-qid-exclusion' item.local_identifier %}">{% csrf_token %}<input type="hidden" name="mode" value="exclude"><button class="secondary compact" type="submit">Ohita diffissä</button></form></li>{% endfor %}</ul>
+      {% endif %}
+      {% if excluded_wikipedia_qids %}
+      <h3>Ohitetut teokset</h3>
+      <ul>{% for item in excluded_wikipedia_qids %}<li><span>{{ item.name }} <code>{{ item.wikidata_qid }}</code></span><form method="post" action="{% url 'wikipedia-qid-exclusion' item.local_identifier %}">{% csrf_token %}<input type="hidden" name="mode" value="include"><button class="secondary compact" type="submit">Palauta tarkistukseen</button></form></li>{% endfor %}</ul>
+      {% endif %}
+    </details>
+  </div>
+  <div class="wikipedia-update-actions">
+    <form method="post" action="{% url 'wikipedia-qid-refresh' %}">{% csrf_token %}<input type="hidden" name="luettelo" value="{{ wiki_list.pk }}"><button class="secondary" type="submit">Päivitä tunnisteiden tilanne</button></form>
+    {% if pending_wikipedia_qids %}<a href="{% url 'wikipedia-qid-preview' %}?luettelo={{ wiki_list.pk }}">Näytä Wikipedia-diffi →</a>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if not wiki_list %}
+<section class="empty">
+  <span>01</span><h2>Tietokanta odottaa aineistoa</h2>
+  <p>Kirjaudu ensin Pywikibotiin README-ohjeen mukaan ja tuo Oripään luettelo:</p>
+  <code>python manage.py migrate<br>python manage.py import_wikilist --fetch</code>
+</section>
+{% else %}
+<section class="toolbar">
+  <form class="filters" method="get">
+    <label class="search"><span>Hae</span><input name="q" value="{{ query }}" placeholder="Teos, tekijä tai paikka…"></label>
+    <label><span>Alue</span><select name="alue" onchange="this.form.submit()">
+      <option value="">Kaikki alueet</option>
+      {% for area in areas %}<option {% if area == selected_area %}selected{% endif %}>{{ area }}</option>{% endfor %}
+    </select></label>
+    <button type="submit">Hae</button>
+  </form>
+  <form method="post" action="{% url 'refresh-list' %}">{% csrf_token %}<button class="secondary" type="submit">Päivitä Wikipediasta</button></form>
+</section>
+
+<div class="result-line"><span>{{ page.paginator.count }} tulosta</span><span>Sivu {{ page.number }} / {{ page.paginator.num_pages }}</span></div>
+<section class="grid">
+{% for item in page %}
+  <a class="card" href="{% url 'item-detail' item.local_identifier %}">
+    <div class="thumb">{% if item.image_url %}<img src="{{ item.image_url }}" alt="">{% else %}<span>{{ item.source_index|stringformat:"02d" }}</span>{% endif %}</div>
+    <div class="card-body">
+      <p>{{ item.area|default:"Alue tuntematon" }}</p>
+      <h2>{{ item.name|default:"Nimetön kohde" }}</h2>
+      <dl>
+        <div><dt>Tekijä</dt><dd>{{ item.artist|default:"—" }}</dd></div>
+        <div><dt>Vuosi</dt><dd>{{ item.year|default:"—" }}</dd></div>
+        {% if item.wikidata_qid %}<div class="qid"><dt>Wikidata</dt><dd>{{ item.wikidata_qid }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    <b>↗</b>
+  </a>
+{% empty %}<p class="no-results">Hakuehdoilla ei löytynyt kohteita.</p>{% endfor %}
+</section>
+
+{% if page.has_other_pages %}<nav class="pagination">
+  {% if page.has_previous %}<a href="?q={{ query|urlencode }}&alue={{ selected_area|urlencode }}&sivu={{ page.previous_page_number }}">← Edellinen</a>{% else %}<span></span>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?q={{ query|urlencode }}&alue={{ selected_area|urlencode }}&sivu={{ page.next_page_number }}">Seuraava →</a>{% endif %}
+</nav>{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "catalog/base.html" %}
+{% block title %}Lähteiden tarkistus · {{ item.name }}{% endblock %}
+{% block content %}
+<article class="preview source-review-page">
+  <a class="back" href="{% url 'item-detail' item.local_identifier %}">← Palaa kohteeseen</a>
+  {% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+  <p class="eyebrow">WIKIDATA · LÄHTEIDEN TARKISTUS</p>
+  <h1>{{ item.name }}</h1>
+  <p class="lead">Hyväksy vain Wikipedian ulkopuoliset lähteet, joiden tietoja saa käyttää uuden Wikidata-kohteen väitteissä. Myös pelkän Wikipedia-tuonnin kattamat tiedot voidaan tallentaa, mutta Wikipediaa ei käsitellä luotettavana lähteenä. Luettelon URL tallennetaan Wikimedia-tuonnin URLina vain hallinnollisen alueyksikön lähteeseen.</p>
+
+  <form method="post" action="{% url 'source-review-save' item.local_identifier %}">
+    {% csrf_token %}
+    <section class="confirmation">
+      <h2>Tallenna lähdevalinnat</h2>
+      <p>Wikidata-esikatseluun otetaan hyväksyttyjen ulkopuolisten lähteiden sekä Wikipedia-tuonnin kattamat sijainti-, vuosi- ja tekijätiedot. Wikipedia-URL tallennetaan ominaisuutena <code>P4656</code> vain väitteen <code>P131</code> lähteeseen. Jos lähde-JSON muuttuu, valinnat pitää tarkistaa uudelleen.</p>
+      <div class="review-actions">
+        <button type="submit">Tallenna ja esikatsele Wikidata-luonti</button>
+        <a class="cancel-link" href="{% url 'item-detail' item.local_identifier %}">Peruuta</a>
+      </div>
+    </section>
+
+    <section class="validation source-values">
+      <h2>Lähde-JSONissa tarkistetut tiedot</h2>
+      <div class="facts">
+        <div><dt>Sijainti</dt><dd>{{ review.work.sijainti.arvo.paikka|default:"Ei ilmoitettu" }}{% if review.work.sijainti.arvo.alue %}, {{ review.work.sijainti.arvo.alue }}{% endif %}<small>{{ review.work.sijainti.varmennus_label }}</small></dd></div>
+        <div><dt>Vuosi</dt><dd>{{ review.work.luonti_tai_paljastusvuosi.arvo|default:"Ei ilmoitettu" }}<small>{{ review.work.luonti_tai_paljastusvuosi.varmennus_label }}</small></dd></div>
+        <div><dt>Tekijä</dt><dd>{{ review.work.tekijä.arvo|default:"Ei ilmoitettu" }}<small>{{ review.work.tekijä.varmennus_label }}</small></dd></div>
+      </div>
+    </section>
+
+    <div class="source-cards">
+      {% for source in review.sources %}
+      <fieldset class="source-card">
+        <legend>Lähde {{ forloop.counter }}</legend>
+        <h2>{{ source.nimi|default:source.url }}</h2>
+        <a class="source-url" href="{{ source.url }}" target="_blank" rel="noopener">{{ source.url }} ↗</a>
+        <dl>
+          <div><dt>Tyyppi</dt><dd>{{ source.tyyppi|default:"—" }}</dd></div>
+          <div><dt>Kattaa</dt><dd>{{ source.kattaa|join:", "|default:"—" }}</dd></div>
+          <div><dt>Luotettavuus</dt><dd>{{ source.luotettavuus|default:"—" }}</dd></div>
+          <div><dt>Peruste</dt><dd>{{ source.luotettavuuden_peruste|default:"—" }}</dd></div>
+          {% if source.huomio %}<div><dt>Huomio</dt><dd>{{ source.huomio }}</dd></div>{% endif %}
+          {% if source.saatavuus %}<div><dt>Sivun saatavuus</dt><dd>{% if source.saatavuus.http_koodi == 404 %}<strong>{{ source.saatavuus.huomio }}</strong>{% else %}{{ source.saatavuus.huomio }}{% endif %}<small>Tarkistettu: {{ source.saatavuus.tarkistettu }}</small></dd></div>{% endif %}
+        </dl>
+        {% if source.is_import_url %}
+        <div class="import-only-note"><strong>Vain Wikipediatuonnin URL</strong><span>Tämän sivun kattamat tiedot voidaan tuoda, mutta luettelon URL tallennetaan ominaisuutena <code>P4656</code> vain väitteen <code>P131</code> lähteeseen. Sivua ei merkitä luotettavaksi lähteeksi.</span></div>
+        {% else %}
+        <div class="source-decision">
+          <label><input required type="radio" name="source_{{ source.id }}" value="approved" {% if source.decision == 'approved' %}checked{% endif %}> Hyväksy käyttöön</label>
+          <label><input required type="radio" name="source_{{ source.id }}" value="rejected" {% if source.decision == 'rejected' %}checked{% endif %}> Hylkää</label>
+        </div>
+        {% endif %}
+      </fieldset>
+      {% endfor %}
+    </div>
+  </form>
+</article>
+{% endblock %}

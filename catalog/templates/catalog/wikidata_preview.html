@@ -1,0 +1,114 @@
+{% extends "catalog/base.html" %}
+{% block title %}Wikidata-esikatselu · {{ item.name }}{% endblock %}
+{% block content %}
+<article class="preview">
+  <a class="back" href="{% url 'item-detail' item.local_identifier %}">← Peruuta ja palaa kohteeseen</a>
+  <p class="eyebrow">WIKIDATA · ESIKATSELU</p>
+  <h1>{{ draft.label }}</h1>
+  <p class="lead">Alla ovat täsmälleen ne tiedot, jotka uusi Wikidata-kohde saa yhdessä <code>wbeditentity</code>-muokkauksessa. Mitään ei ole vielä tallennettu.</p>
+
+  {% if without_references %}<p class="notice">Yksinkertainen Wikidata-sivu: lähteiden tarkistus ohitetaan. Yhtään lähdetietoa ei lisätä Wikidataan.</p>{% endif %}
+
+  <section class="validation success-box">
+    <h2>Dry-run onnistui</h2>
+    <ul>
+      <li>{{ validation.local }}</li>
+      <li>{{ validation.server }}</li>
+      <li>{{ validation.simulation }}</li>
+    </ul>
+    <p>{{ validation.limitation }}</p>
+    {% if backup_export %}<p>Lähteetön varatiedosto: <code>{{ backup_export.name }}</code>.</p>{% endif %}
+    {% if text_export %}<p>Luonnoksen tekstikopio tallennettiin tiedostoon <code>{{ text_export.name }}</code>.</p>{% endif %}
+  </section>
+
+  <section class="confirmation">
+    <div class="confirmation-heading">
+      <h2>Vahvista Wikidata-tallennus</h2>
+      <form method="post" action="{% url 'wikidata-create' item.local_identifier %}">
+        {% csrf_token %}
+        {% if without_references %}<input type="hidden" name="without_references" value="1">{% endif %}
+        <input type="hidden" name="confirmation_token" value="{{ confirmation_token }}">
+        <button type="submit">Kyllä, tallenna Wikidataan</button>
+      </form>
+      <div class="actions">
+        <a href="{% url 'wikidata-creation-path' item.local_identifier %}?esikatselu={{ preview_id }}{% if draft.descriptions.fi %}&amp;kuvaus={{ draft.descriptions.fi|urlencode:'' }}{% endif %}">sivuntekopolku</a>
+        {% if preview_id and not quickstatements_error %}
+        <form method="post" action="{% url 'wikidata-quickstatements-start' item.local_identifier %}" target="_blank" rel="noopener"
+              onsubmit="document.getElementById('quickstatements-result').hidden=false">
+          {% csrf_token %}
+          <input type="hidden" name="preview_id" value="{{ preview_id }}">
+          <button type="submit">wikidata varatallennus</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% if quickstatements_error %}<p class="notice error">Wikidata-varatallennus ei ole käytettävissä. {{ quickstatements_error }}</p>{% endif %}
+    <p>Vahvistus luo uuden Wikidata-kohteen julkisesti käyttäjänä <strong>aurorakiitäjä</strong>. Toimintoa ei voi perua tässä sovelluksessa.</p>
+    <div class="confirmation-cancel">
+      <a class="cancel-link" href="{% url 'item-detail' item.local_identifier %}">Älä tallenna</a>
+    </div>
+  </section>
+
+  {% if preview_id and not quickstatements_error %}
+  {% include 'catalog/quickstatements_result.html' %}
+  <noscript>{% include 'catalog/quickstatements_result.html' with show_result=True noscript_result=True %}</noscript>
+  {% endif %}
+
+  {% if duplicates %}
+  <section class="validation warning-box">
+    <h2>Tarkista mahdolliset kaksoiskappaleet</h2>
+    <p>Wikidata-haussa löytyi samannimisiä tai läheisiä kohteita. Avaa ne ja varmista ennen tallennusta, ettei teosta ole jo olemassa ilman Wikipedia-luettelon Q-linkkiä.</p>
+    <ul>{% for candidate in duplicates %}<li><a href="{{ candidate.url }}" target="_blank" rel="noopener">{{ candidate.label }} ({{ candidate.id }})</a>{% if candidate.description %} — {{ candidate.description }}{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if draft.warnings %}
+  <section class="validation warning-box">
+    <h2>Tietoja jätetään pois</h2>
+    <ul>{% for warning in draft.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <div class="preview-columns">
+    <section class="data-panel">
+      <p class="eyebrow">NIMET JA KUVAUKSET</p>
+      <div class="facts">
+        <div><dt>fi · nimi</dt><dd>{{ draft.label }}</dd></div>
+        {% for language, description in draft.descriptions.items %}<div><dt>{{ language }} · kuvaus</dt><dd>{{ description }}</dd></div>{% endfor %}
+      </div>
+      <p class="eyebrow">VÄITTEET</p>
+      {% if draft.art_type %}
+      <div class="type-source">
+        <strong>Paikallisen JSONin teostyyppi: {{ draft.art_type.value }}</strong>
+        {% if draft.art_type.detail %}<span>Tarkenne: {{ draft.art_type.detail }}</span>{% endif %}
+        {% if draft.art_type.basis %}<span>Peruste: {{ draft.art_type.basis }}</span>{% endif %}
+        {% if draft.art_type.confidence %}<span>Varmuus: {{ draft.art_type.confidence }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% if draft.verified_creators %}
+      <div class="verified-creators">
+        <strong>Paikallisesta JSONista varmennetut tekijät</strong>
+        {% for creator in draft.verified_creators %}
+        <span>{{ creator.name }} ({{ creator.qid }}){% if creator.temporal_status %} · {{ creator.temporal_status }}{% endif %}</span>
+        {% if creator.temporal_explanation %}<small>{{ creator.temporal_explanation }}</small>{% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="facts wikidata-facts">
+        {% for statement in draft.statements %}<div><dt>{{ statement.label }}<br><code>{{ statement.property }}</code></dt><dd>{{ statement.value }}</dd></div>{% endfor %}
+      </div>
+      {% if without_references %}
+      <p class="source-note">Tiedot muodostetaan luettelorivistä ilman lähdevalintoja. Lähetettävä JSON ei sisällä lähdeviitteitä, lähdeosoitteita eikä lähteiden hakupäiviä.</p>
+      {% else %}
+      <p class="source-note">Väitteisiin voidaan ottaa hyväksyttyjen ulkopuolisten lähteiden tai Wikipedia-tuonnin kattamia tietoja. Wikipediaa ei käytetä luotettavana lähteenä: luettelon URL tallennetaan Wikimedia-tuonnin URLina (<code>P4656</code>) vain hallinnollisen alueyksikön (<code>P131</code>) lähteeseen. Hyväksytty ulkoinen lähde tallennetaan ominaisuutena <code>P854</code> ja hakupäivä ominaisuutena <code>P813</code>.</p>
+      <div class="actions"><a class="secondary" href="{% url 'source-review' item.local_identifier %}">Muuta lähdevalintoja</a></div>
+      {% endif %}
+    </section>
+    <section class="data-panel payload-panel">
+      <p class="eyebrow">LÄHETETTÄVÄ JSON</p>
+      <pre>{{ draft.payload_json }}</pre>
+    </section>
+  </div>
+
+</article>
+{% endblock %}

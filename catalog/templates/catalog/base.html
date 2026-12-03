@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Oripää – Wikiluettelo{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'catalog/app.css' %}?v=20261030-svg-map">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'item-list' %}"><span>W</span> Oripää</a>
+    <div class="session" id="session" data-url="{% url 'login-status' %}">
+      <i></i><span>Pywikibot tarkistetaan…</span>
+    </div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <script>
+    const statusEl = document.getElementById('session');
+    fetch(statusEl.dataset.url, {signal: AbortSignal.timeout(5000)}).then(r => r.json()).then(data => {
+      statusEl.classList.toggle('ok', data.ok);
+      statusEl.classList.toggle('bad', !data.ok);
+      statusEl.querySelector('span').textContent = data.ok
+        ? `Pywikibot · ${data.actual_user}` : 'Pywikibot ei kirjautunut';
+    }).catch(() => {
+      statusEl.classList.add('bad');
+      statusEl.querySelector('span').textContent = 'Tilaa ei voitu tarkistaa';
+    });
+  </script>
+</body>
+</html>

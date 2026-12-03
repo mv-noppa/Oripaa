@@ -1,0 +1,42 @@
+{% extends "catalog/base.html" %}
+{% block title %}QuickStatements-varatallennus · {{ item.name }}{% endblock %}
+{% block content %}
+<article class="preview quickstatements-page">
+  <a class="back" href="{% url 'item-detail' item.local_identifier %}">← Palaa kohteeseen</a>
+  {% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+  <p class="eyebrow">WIKIDATA · VARATALLENNUS</p>
+  <h1>{{ item.name }}</h1>
+
+  <section class="validation{% if fallback.last_error %} warning-box{% endif %}">
+    {% if fallback.last_error %}
+    <h2>Wikidata-tallennus epäonnistui</h2>
+    <p>Viimeisin virhe: {{ fallback.last_error }}</p>
+    {% endif %}
+    <p>Haluatko yrittää kohteen luomista QuickStatements-työkalun avulla?</p>
+    <div class="quickstatements-actions">
+      <a
+        class="quickstatements-open"
+        href="{{ fallback.url }}"
+        target="_blank"
+        rel="noopener"
+        onclick="document.getElementById('quickstatements-result').hidden=false"
+      >Kyllä, avaa QuickStatements ↗</a>
+      <form method="post" action="{% url 'wikidata-quickstatements-decline' item.local_identifier %}">
+        {% csrf_token %}
+        <button class="secondary" type="submit">Ei, palaa kohteeseen</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="data-panel quickstatements-commands">
+    <p class="eyebrow">LUONTIKOMENNOT</p>
+    <p>QuickStatements avautuu uuteen välilehteen nämä komennot valmiiksi täytettyinä. Tarkista komennot ennen niiden suorittamista.</p>
+    <pre>{{ fallback.commands }}</pre>
+  </section>
+
+  {% include 'catalog/quickstatements_result.html' with preview_id=fallback.preview_id show_result=fallback.preview_id %}
+  {% if not fallback.preview_id %}
+  <noscript>{% include 'catalog/quickstatements_result.html' with show_result=True noscript_result=True %}</noscript>
+  {% endif %}
+</article>
+{% endblock %}

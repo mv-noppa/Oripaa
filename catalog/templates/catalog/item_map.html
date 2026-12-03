@@ -1,0 +1,36 @@
+{% extends "catalog/base.html" %}
+{% block title %}Teoksen kartta; {{ item.name }}{% endblock %}
+{% block content %}
+<article class="detail">
+  <a class="back" href="{% url 'item-list' %}">Takaisin luetteloon</a>
+  <h1>Teoksen kartta; {{ item.name }}</h1>
+  <div class="artwork-map-pair">
+    <figure>
+      <figcaption>SVG-pohja</figcaption>
+      <img class="artwork-map" src="{% url 'item-map-image' item.local_identifier %}"
+           alt="Teoksen kartta; {{ item.name }}" width="1000" height="1000">
+    </figure>
+    {% if has_detail_map %}
+    <figure>
+      <figcaption>Kartta · 50 m</figcaption>
+      <img class="artwork-map" src="{% url 'item-detail-map-image' item.local_identifier %}"
+           alt="{{ item.name }} kartan keskipisteessä, mittakaavajana 50 metriä" width="600" height="600">
+    </figure>
+    {% endif %}
+    {% if has_combined_svg %}
+    <figure>
+      <figcaption>Yhdistetty kuva · SVG</figcaption>
+      <img class="artwork-map" src="{% url 'item-combined-map-image' item.local_identifier 'svg' %}"
+           alt="{{ item.name }}: kartta ja alareunan tekstit, SVG" width="1000" height="1000">
+    </figure>
+    {% endif %}
+    {% if has_combined_png %}
+    <figure>
+      <figcaption>Yhdistetty kuva · PNG</figcaption>
+      <img class="artwork-map" src="{% url 'item-combined-map-image' item.local_identifier 'png' %}"
+           alt="{{ item.name }}: kartta ja alareunan tekstit, PNG" width="1181" height="1181">
+    </figure>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

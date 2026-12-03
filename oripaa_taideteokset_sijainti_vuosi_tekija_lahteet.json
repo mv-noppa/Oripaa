@@ -1,0 +1,486 @@
+{
+  "luotu": "2026-11-29",
+  "menetelmä": "Muodostettu paikalliseen tietokantaan tuodun Oripään Wikipedia-luettelon riveistä ja viitteistä. Ulkoisten lähteiden kattavuus on alustava ja tarkistetaan käsin sovelluksen lähteidentarkistusnäkymässä.",
+  "lähde": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+  "teoksia": 9,
+  "teokset": [
+    {
+      "numero": 1,
+      "teos": "Karjalaan jääneiden muistomerkki",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Oripään kirkko, hautausmaa, Yläneentie 21",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Oripään hautausmaa Pöytyän seurakunta. Viitattu 27.11.2017.",
+          "url": "http://www.poytyanseurakunta.fi/hautausmaat/oripaan-hautausmaa",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.666616+00:00",
+            "lopullinen_url": "https://poytyanseurakunta.fi/tietoa-meista/kirkot-tilat-ja-hautausmaat/hautausmaa/oripaan-hautausmaa/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "teos": "Oripään vanhan kirkon muistomerkki",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Yläneentien varrella, vastapäätä kivimakasiinia",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Oripään kirkko Oripään kunta. Viitattu 27.11.2017.",
+          "url": "https://oripaa.fi/matkailijalle/historia/oripaan-kirkko/",
+          "tyyppi": "Oripään kunnan verkkosivu",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Julkinen ensisijainen lähde",
+          "luotettavuuden_peruste": "Oripään kunnan julkaisema sivu; sisällön tuki merkityille tiedoille tarkistetaan käsin.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.942815+00:00",
+            "lopullinen_url": "https://oripaa.fi/matkailijalle/historia/oripaan-kirkko/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "teos": "Oripää-patsas",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Mahdollisuuksien aukio, Turuntie 1",
+          "alue": ""
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "2023",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "Kyösti Iitti",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "lähteet": [
+        {
+          "nimi": "Oripää-patsas syntyi 500 hevosenkengästä – Kyösti Iitin teos paljastettiin Mahdollisuuksien aukiolla: Auranmaan viikkolehti 16.10.2023",
+          "url": "https://www.avl.fi/2023/10/oripaa-patsas-syntyi-500-hevosenkengasta-kyosti-iitin-teos-paljastettiin-mahdollisuuksien-aukiolla/",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:29.165708+00:00",
+            "lopullinen_url": "https://www.avl.fi/2023/10/oripaa-patsas-syntyi-500-hevosenkengasta-kyosti-iitin-teos-paljastettiin-mahdollisuuksien-aukiolla/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "teos": "Ristilähteen muistokivi",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Ristilähteentien alussa nurmikolla, tien eteläpuolella",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "2017",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Muita Nähtävyyksiä Oripään kunta. Viitattu 24.6.2022.",
+          "url": "https://oripaa.fi/matkailijalle/historia/nahtavyyksia/",
+          "tyyppi": "Oripään kunnan verkkosivu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Julkinen ensisijainen lähde",
+          "luotettavuuden_peruste": "Oripään kunnan julkaisema sivu; sisällön tuki merkityille tiedoille tarkistetaan käsin.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.885643+00:00",
+            "lopullinen_url": "https://oripaa.fi/matkailijalle/historia/nahtavyyksia/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "teos": "Sankarihaudan muistomerkki",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Oripään kirkko, hautausmaa, Yläneentie 21",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "1952",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "Viljo Syrjämä",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "lähteet": [
+        {
+          "nimi": "Oripään hautausmaa Pöytyän seurakunta. Viitattu 27.11.2017.",
+          "url": "http://www.poytyanseurakunta.fi/hautausmaat/oripaan-hautausmaa",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.666616+00:00",
+            "lopullinen_url": "https://poytyanseurakunta.fi/tietoa-meista/kirkot-tilat-ja-hautausmaat/hautausmaa/oripaan-hautausmaa/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "teos": "Usko Kempin synnyinmökin muistolaatta",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Turuntie 210 luona",
+          "alue": "Tanskila"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Muistomerkki maastossa Google Maps . Viitattu 21.6.2022.",
+          "url": "https://goo.gl/maps/hcGNci12nfW58Eue6",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.667507+00:00",
+            "lopullinen_url": "https://www.google.com/maps/@60.8378026,22.6909938,3a,75y,120.62h,79.6t/data=!3m6!1e1!3m4!1szeAhZqUkCVIKGtHlp3fu-A!2e0!7i13312!8i6656?shorturl=1&ucbcb=1",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Sijainti kartalla Karttapaikka . Maaanmittauslaitos. Viitattu 21.6.2022.",
+          "url": "https://asiointi.maanmittauslaitos.fi/karttapaikka/?lang=fi&share=customMarker&n=6752412.817230771&e=265881.46591632074&title=Usko%20Kempin%20muistomerkki&desc=&zoom=13&layers=%5B%7B%22id%22:3,%22opacity%22:56%7D,%7B%22id%22:382,%22opacity%22:100%7D,%7B%22id%22:2,%22opacity%22:100%7D%5D",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.667102+00:00",
+            "lopullinen_url": "https://asiointi.maanmittauslaitos.fi/karttapaikka/?lang=fi&share=customMarker&n=6752412.817230771&e=265881.46591632074&title=Usko%20Kempin%20muistomerkki&desc=&zoom=13&layers=%5B%7B%22id%22:3,%22opacity%22:56%7D,%7B%22id%22:382,%22opacity%22:100%7D,%7B%22id%22:2,%22opacity%22:100%7D%5D",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "teos": "Vakaumuksensa puolesta kuolleiden muistomerkki",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Oripään kirkko, hautausmaa, Yläneentie 21",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "1990",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Oripään hautausmaa Pöytyän seurakunta. Viitattu 27.11.2017.",
+          "url": "http://www.poytyanseurakunta.fi/hautausmaat/oripaan-hautausmaa",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.666616+00:00",
+            "lopullinen_url": "https://poytyanseurakunta.fi/tietoa-meista/kirkot-tilat-ja-hautausmaat/hautausmaa/oripaan-hautausmaa/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Vakaumuksensa puolesta kuolleitten muistomerkki Punaisten muistomerkit . Työväenmuseo Werstas. Viitattu 27.11.2017.",
+          "url": "http://www.tyovaenliike.fi/muistomerkit/vakaumuksensa-puolesta-kuolleiden-muistomerkki-16/",
+          "tyyppi": "verkkosivu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:28.666828+00:00",
+            "lopullinen_url": "http://www.tyovaenliike.fi/muistomerkit/vakaumuksensa-puolesta-kuolleiden-muistomerkki-16/",
+            "http_koodi": 200,
+            "tila": "saatavilla",
+            "huomio": "Lähdesivu vastasi (HTTP 200)."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "teos": "Vapautemme puolesta",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Hirvikoskentie, lentokentän lähellä",
+          "alue": "Myllykylä"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "1932",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "Väinö Rikhard Rautalin",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "lähteet": [
+        {
+          "nimi": "Salminen, Katri: Kunta jokien alkulähteellä historiallisten teiden risteyksessä. Oripään kunnan maisemasuunnitelma , s. 11. Pro Agria Länsi-Suomi. Teoksen verkkoversio (pdf) Viitattu 27.11.2017.",
+          "url": "https://www.maajakotitalousnaiset.fi/sites/default/files/attachment/maisemasuunnitelma_oripaa.pdf",
+          "tyyppi": "verkkojulkaisu",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Tarkistettava käsin",
+          "luotettavuuden_peruste": "Lähde on poimittu Wikipedia-luettelon viitteestä; luotettavuus ja tietojen tuki tarkistetaan käyttöliittymässä.",
+          "huomio": "Kattavuus on muodostettu luettelorivin tiedoista. Hyväksy lähde vain, jos sivu todella vahvistaa kaikki merkityt tiedot.",
+          "saatavuus": {
+            "tarkistettu": "2026-11-29T20:13:29.173435+00:00",
+            "lopullinen_url": "https://www.maajakotitalousnaiset.fi/sites/default/files/attachment/maisemasuunnitelma_oripaa.pdf",
+            "http_koodi": 403,
+            "tila": "epävarma",
+            "eston_syy": "pääsy_estetty",
+            "huomio": "Tarkistaminen estyi: Palvelin esti pääsyn (HTTP 403). Vastauksesta ei voi päätellä, onko sisältö maksullinen vai estetäänkö automaattinen tarkistus."
+          }
+        },
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi",
+            "tekijä"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "teos": "Veteraanikivi",
+      "sijainti": {
+        "arvo": {
+          "paikka": "Koulutie 2",
+          "alue": "Keskusta"
+        },
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "luonti_tai_paljastusvuosi": {
+        "arvo": "1992",
+        "varmennus": "vain_toissijainen_tai_epäsuora_lähde"
+      },
+      "tekijä": {
+        "arvo": "",
+        "varmennus": "tieto_puuttuu_luettelosta"
+      },
+      "lähteet": [
+        {
+          "nimi": "Luettelo Oripään julkisista taideteoksista ja muistomerkeistä",
+          "url": "https://fi.wikipedia.org/wiki/Luettelo_Orip%C3%A4%C3%A4n_julkisista_taideteoksista_ja_muistomerkeist%C3%A4",
+          "tyyppi": "Wikipedia-luettelo (Wikimedia-tuonti)",
+          "kattaa": [
+            "sijainti",
+            "luonti- tai paljastusvuosi"
+          ],
+          "luotettavuus": "Ei ulkopuolinen lähde",
+          "luotettavuuden_peruste": "Sivua käytetään vain Wikimedia-tuonnin URLina (P4656), ei luotettavana ulkopuolisena lähteenä."
+        }
+      ]
+    }
+  ]
+}

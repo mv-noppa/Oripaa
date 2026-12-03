@@ -1,0 +1,33 @@
+{% extends "catalog/base.html" %}
+{% block title %}Wikipedia-diffi · Wikiluettelo{% endblock %}
+{% block content %}
+<article class="preview wikipedia-diff-preview">
+  <a class="back" href="{{ item_list_return_url }}">← Peruuta ja palaa luetteloon</a>
+  <p class="eyebrow">WIKIPEDIA · MUUTOKSEN ESIKATSELU</p>
+  <h1>Lisätään puuttuvat Wikidata-tunnisteet</h1>
+  <p class="lead">Alla on tarkka muutos Wikipedia-sivun revisioon {{ preview.revision_id }}. Mitään ei ole vielä tallennettu.</p>
+
+  <section class="validation success-box">
+    <h2>{{ preview.changes|length }} lisättävää tunnistetta</h2>
+    <ul>{% for change in preview.changes %}<li><strong>{{ change.qid }}</strong> — {{ change.name }}</li>{% endfor %}</ul>
+    <p>Muokkausyhteenveto: {{ preview.summary }}</p>
+  </section>
+
+  <section class="confirmation">
+    <h2>Vahvista Wikipedia-muokkaus</h2>
+    <p>Vahvistus tallentaa yllä näkyvän muutoksen julkisesti Wikipediaan käyttäjänä <strong>aurorakiitäjä</strong>. Jos sivu muuttuu ennen tallennusta, toiminto keskeytetään.</p>
+    <form method="post" action="{% url 'wikipedia-qid-save' %}">
+      {% csrf_token %}
+      <input type="hidden" name="luettelo" value="{{ wiki_list.pk }}">
+      <input type="hidden" name="confirmation_token" value="{{ preview.token }}">
+      <button type="submit">Kyllä, lisää tunnisteet Wikipediaan</button>
+      <a class="cancel-link" href="{{ item_list_return_url }}">Älä tallenna</a>
+    </form>
+  </section>
+
+  <section class="diff-panel">
+    <p class="eyebrow">WIKITEXT-DIFFI</p>
+    <pre>{{ preview.diff }}</pre>
+  </section>
+</article>
+{% endblock %}

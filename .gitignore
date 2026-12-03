@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+db.sqlite3-wal
+db.sqlite3-shm
+apicache/
+logs/
+pywikibot-*.lwp
+user-config.py
+throttle.ctrl
+oripaa_taideteokset.json
+taideteoskuvat/*
+.DS_Store

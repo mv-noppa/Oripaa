@@ -1,0 +1,82 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ item.name }} · Wikiluettelo{% endblock %}
+{% block content %}
+<article class="detail">
+  <a class="back" href="{{ item_list_return_url }}">← Takaisin luetteloon</a>
+  {% for message in messages %}
+  <div class="notice {{ message.tags }}">
+    {{ message }}
+    {% if 'map-link' in message.extra_tags %}
+      <a class="map-page-button" href="{% url 'item-map' item.local_identifier %}">karttasivulle</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="detail-grid">
+    <div class="detail-image">{% if original_image_url %}<img src="{{ original_image_url }}" alt="{{ item.name }}">{% elif item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.name }}">{% else %}<span>Ei kuvaa</span>{% endif %}</div>
+    <div class="detail-copy">
+      <p class="eyebrow">{{ item.area|default:"WIKILUETTELON KOHDE" }}</p>
+      <h1>{{ item.name|default:"Nimetön kohde" }}</h1>
+      <p class="identifier"><span>Paikallinen tunniste</span><code>{{ item.local_identifier }}</code></p>
+      <div class="actions">
+        {% if item.article_url %}<a href="{{ item.article_url }}" target="_blank" rel="noopener">Avaa Wikipediassa ↗</a>{% endif %}
+        {% if item.wikidata_url %}<a href="{{ item.wikidata_url }}" target="_blank" rel="noopener">Wikidata ↗</a>{% endif %}
+        {% if item.latitude %}<a href="https://www.openstreetmap.org/?mlat={{ item.latitude }}&mlon={{ item.longitude }}#map=17/{{ item.latitude }}/{{ item.longitude }}" target="_blank" rel="noopener">Kartta ↗</a>{% endif %}
+        {% if map_page_qid %}<a href="{% url 'item-map' item.local_identifier %}">karttasivulle {{ map_page_qid }}</a>{% endif %}
+        {% if source_review %}<a href="{% url 'source-review' item.local_identifier %}">{% if source_review.complete %}Tarkista lähdevalinnat ja jatka →{% else %}Tarkista lähteet →{% endif %}</a>{% endif %}
+        <a href="{% url 'wikidata-simple-preview' item.local_identifier %}">yksinkertainen wikidata-sivu</a>
+        <form method="post" action="{% url 'item-original-image' item.local_identifier %}">
+          {% csrf_token %}
+          <button type="submit">Näytä alkuperäinen kuva</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="data-columns">
+    <section class="data-panel wikipedia-panel">
+      <p class="eyebrow">WIKIPEDIAN TIEDOT</p>
+      <div class="facts">{% for key, value in fields %}<div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</div>
+      {% if item.references %}
+      <section class="references">
+        <p class="eyebrow">WIKIPEDIAN LÄHTEET</p>
+        <ol>
+          {% for source in item.references %}
+          <li>
+            <p>{% if source.teksti %}{{ source.teksti }}{% else %}Wikipedia-viite {{ forloop.counter }}{% endif %}</p>
+            <div>
+              {% for link in source.linkit %}<a href="{{ link }}" target="_blank" rel="noopener">Avaa lähde ↗</a>{% endfor %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+    </section>
+    <section class="data-panel wikidata-panel">
+      <p class="eyebrow">WIKIDATAN TIEDOT</p>
+      {% if item.wikidata_data %}
+        <div class="wikidata-heading">
+          <span>{{ item.wikidata_data.id }}</span>
+          <h2>{{ item.wikidata_data.label }}</h2>
+          {% if item.wikidata_data.description %}<p>{{ item.wikidata_data.description }}</p>{% endif %}
+        </div>
+        <div class="facts wikidata-facts">
+          {% for property in item.wikidata_data.properties %}
+          <div><dt>{{ property.label }}</dt><dd>{% for value in property.values %}<span>{{ value }}</span>{% endfor %}</dd></div>
+          {% endfor %}
+        </div>
+      {% elif item.wikidata_url %}
+        <p class="data-empty">Kohteella on Wikidata-tunniste, mutta tietoja ei ole vielä haettu paikalliseen tietokantaan.</p>
+      {% else %}
+        <p class="data-empty">Tälle kohteelle ei ole merkitty Wikidata-tunnistetta Wikipediassa.</p>
+        {% if source_review %}
+          <p class="source-status {% if source_review.complete %}complete{% endif %}">
+            {% if source_review.complete %}Lähteet on tarkistettu.{% else %}Lähteet pitää tarkistaa ennen Wikidata-esikatselua.{% endif %}
+          </p>
+        {% else %}
+          <p class="source-status unavailable">{{ source_review_error }}</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  </div>
+</article>
+{% endblock %}
